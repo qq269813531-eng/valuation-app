@@ -119,7 +119,17 @@ async function emQuotes(secids) {
   const url =
     `https://push2.eastmoney.com/api/qt/ulist.np/get?secids=${secids.join(',')}` +
     `&fields=f1,f2,f3,f4,f12,f14,f124&ut=${EM_UT}`;
-  const j = await getJSON(url);
+  // 行情接口偶发 403 / 空返回，重试三次再放弃
+  let j = null;
+  for (let i = 1; i <= 3; i++) {
+    try {
+      j = await getJSON(url);
+      if (j && j.data && Array.isArray(j.data.diff) && j.data.diff.length) break;
+    } catch (e) {
+      console.warn(`行情第 ${i} 次请求失败：${e.message}`);
+    }
+    if (i < 3) await sleep(1500 * i);
+  }
   const out = {};
   for (const d of j?.data?.diff || []) {
     const digits = d.f1 ?? 2;
@@ -129,6 +139,41 @@ async function emQuotes(secids) {
       changePct: round(d.f3 / 100, 2),
       quoteTime: d.f124 ? new Date(d.f124 * 1000) : null,
     };
+  }
+  const want = secids.filter((s) => s.startsWith('1.') || s.startsWith('0.')).map((s) => s.split('.')[1]);
+  const missing = want.filter((c) => !out[c] || !(out[c].price > 0));
+  if (missing.length) {
+    console.warn('东财行情缺失 ' + missing.length + ' 只，改用腾讯行情：' + missing.join(','));
+    try {
+      const tx = await txQuotes(missing);
+      for (const c of Object.keys(tx)) {
+        if (tx[c].price > 0) out[c] = { name: tx[c].name, price: tx[c].price, changePct: tx[c].changePct, quoteTime: tx[c].quoteTime };
+      }
+    } catch (e) {
+      console.warn('腾讯行情也失败：' + e.message);
+    }
+  }
+  return out;
+}
+
+/** 腾讯行情兜底：东方财富偶发 403 时用它顶替 ETF 现价 */
+async function txQuotes(codes) {
+  const tx = codes.map((c) => (String(c)[0] === '5' || String(c)[0] === '6' || String(c)[0] === '9' ? 'sh' : 'sz') + c);
+  const url = 'https://qt.gtimg.cn/q=' + tx.join(',');
+  const buf = Buffer.from(await (await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } })).arrayBuffer());
+  const txt = new TextDecoder('gbk').decode(buf);
+  const out = {};
+  for (const line of txt.split(';')) {
+    if (!line.includes('=')) continue;
+    const body = line.slice(line.indexOf('"') + 1, line.lastIndexOf('"'));
+    const a = body.split('~');
+    const code = a[2];
+    if (!code) continue;
+    const s = String(a[30] || '');
+    const t = s.length >= 14
+      ? new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12), +s.slice(12, 14))
+      : null;
+    out[code] = { name: a[1], price: Number(a[3]), changePct: Number(a[32]), quoteTime: t };
   }
   return out;
 }
@@ -432,6 +477,13 @@ async function main() {
     console.log(`✓ 10 年期国债 ${treasury.y10}%（${treasury.date}）`);
   } catch (e) {
     console.warn('✗ 10 年期国债获取失败：', e.message);
+  }
+
+  // 行情缺失时绝不写文件：宁可保留上一版数据，也不要把 null 推到线上
+  const missing = etfs.filter((e) => e.price == null).map((e) => e.code);
+  if (missing.length) {
+    console.error('✗ 行情缺失，放弃写入（线上保留上一版 data.js）：' + missing.join(', '));
+    process.exit(1);
   }
 
   const now = new Date();
