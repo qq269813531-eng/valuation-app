@@ -270,10 +270,10 @@
     var ageDays = genTs ? Math.floor((Date.now() - genTs) / 86400000) : null;
     var staleWarn = '';
     if (ageDays != null && ageDays >= 3) {
-      staleWarn = '<div class="advice__warn">股息率分位已 ' + ageDays + ' 天未更新（最后一次 ' + mdt(genTs) +
+      staleWarn = '<div class="advice__warn">分位已 ' + ageDays + ' 天未更新（最后一次 ' + mdt(genTs) +
         '）。自动任务可能失败了，去仓库 Actions 页点一次 Run workflow。</div>';
     } else if (genTs) {
-      staleWarn = '<div class="advice__stale">股息率分位更新于 ' + mdt(genTs) + '</div>';
+      staleWarn = '<div class="advice__stale">分位更新于 ' + mdt(genTs) + '</div>';
     }
     $('#homeAdvice').innerHTML =
       '<div class="advice__head"><span class="advice__dot ' + dotCls + '"></span>' +
