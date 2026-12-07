@@ -261,11 +261,20 @@
     var dotCls = st === 'open' ? 'is-live' : (st === 'break' ? 'is-break' : '');
     var stText = st === 'open' ? '交易中' : (st === 'break' ? '午间休市' : '已收盘');
     var genTs = DATA.generatedAtISO ? Date.parse(DATA.generatedAtISO) : null;
+    // 数据过期提醒：超过 3 天没更新就醒目提示（周末两天不跑属正常，不算）
+    var ageDays = genTs ? Math.floor((Date.now() - genTs) / 86400000) : null;
+    var staleWarn = '';
+    if (ageDays != null && ageDays >= 3) {
+      staleWarn = '<div class="advice__warn">数据已经 ' + ageDays + ' 天没更新（最后一次 ' + md(genTs) +
+        '）。自动任务可能失败了，去仓库 Actions 页点一次 Run workflow。</div>';
+    } else if (ageDays != null && ageDays >= 1) {
+      staleWarn = '<div class="advice__stale">数据来自 ' + ageDays + ' 天前（' + md(genTs) + '），周末不更新属正常。</div>';
+    }
     $('#homeAdvice').innerHTML =
       '<div class="advice__head"><span class="advice__dot ' + dotCls + '"></span>' +
       stText + ' · ' + (quoteStamp() ? md(quoteStamp()) + ' 收盘价' : '暂无行情') +
       ' · 估值 ' + (genTs ? md(genTs) : '--') + '</div>' +
-      '<p class="advice__text">' + esc(text) + '</p>';
+      '<p class="advice__text">' + esc(text) + '</p>' + staleWarn;
 
     $('#cardGrid').innerHTML = ms.map(cardHTML).join('');
     $('#homeMeta').textContent = ms.length + ' 只 · 点开看明细';
@@ -543,13 +552,30 @@
     }
   }
 
+  // 渲染出错时不白屏：把错误摊到卡片区，并提示刷新
+  function renderError(e) {
+    try { if (window.console) console.error(e); } catch (x) {}
+    var g = $('#cardGrid');
+    if (!g) return;
+    var msg = (e && e.message) ? String(e.message) : String(e);
+    g.innerHTML = '<div class="etf" style="padding:20px">' +
+      '<b>这只数据渲染失败</b>' +
+      '<p class="etf__adv" style="margin-top:8px">' + esc(msg) + '</p>' +
+      '<p class="etf__adv" style="margin-top:6px">数据可能不完整。点右上角刷新；如果反复出现，说明 data.js 有问题。</p>' +
+      '</div>';
+  }
+
   function renderActive() {
-    if (state.view === 'home') renderHome();
-    else if (state.view === 'data') renderData();
-    if (state.openCode) {
-      var etf = null;
-      for (var i = 0; i < ETFS.length; i++) if (ETFS[i].code === state.openCode) etf = ETFS[i];
-      if (etf) $('#sheetPanel').innerHTML = sheetHTML(model(etf));
+    try {
+      if (state.view === 'home') renderHome();
+      else if (state.view === 'data') renderData();
+      if (state.openCode) {
+        var etf = null;
+        for (var i = 0; i < ETFS.length; i++) if (ETFS[i].code === state.openCode) etf = ETFS[i];
+        if (etf) $('#sheetPanel').innerHTML = sheetHTML(model(etf));
+      }
+    } catch (e) {
+      renderError(e);
     }
   }
 

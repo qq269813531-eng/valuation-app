@@ -600,3 +600,7 @@ h1, h2, h3 { margin: 0; font-weight: 700; }
 .etf__spread b.is-down { color: var(--down); }
 .etf__spread b.is-na { color: var(--muted); }
 .etf__spread span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* 数据过期提示 */
+.advice__warn{padding:9px 12px;margin-top:10px;border-radius:10px;background:rgba(229,72,77,.12);color:var(--rich);font-size:13px;line-height:1.6}
+.advice__stale{padding:0;margin-top:8px;font-size:12px;color:var(--muted)}

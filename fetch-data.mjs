@@ -178,6 +178,21 @@ async function txQuotes(codes) {
   return out;
 }
 
+/** 腾讯日线兜底（仅沪深，secid 形如 1.515080 / 0.159915） */
+async function txKline(secid, lmt, fqt) {
+  const m = /^([01])\.(\w+)$/.exec(secid);
+  if (!m) throw new Error('该标的无腾讯日线');
+  const sym = (m[1] === '1' ? 'sh' : 'sz') + m[2];
+  const tail = fqt === 1 ? 'qfq' : '';
+  const url = `https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=${sym},day,,,${lmt},${tail}`;
+  const j = await getJSON(url);
+  const node = j?.data?.[sym] || {};
+  const arr = node.day || node.qfqday || node.hfqday || [];
+  const rows = arr.map((r) => ({ date: String(r[0]), close: Number(r[2]) })).filter((r) => r.close > 0);
+  if (!rows.length) throw new Error('腾讯日线为空');
+  return rows;
+}
+
 /** 日线（最近 n 根）：[{ date: 'YYYY-MM-DD', close }] */
 async function emKline(secid, lmt = 20, fqt = 1) {
   const url =
@@ -197,6 +212,12 @@ async function emKline(secid, lmt = 20, fqt = 1) {
       lastErr = e;
     }
     if (i < 3) await sleep(1200 * i);
+  }
+  console.warn('东财日线失败，改用腾讯日线：' + secid);
+  try {
+    return await txKline(secid, lmt, fqt);
+  } catch (e2) {
+    console.warn('腾讯日线也失败：' + e2.message);
   }
   throw lastErr || new Error('日线获取失败');
 }
