@@ -18,7 +18,7 @@
  *  - 离岸人民币：东方财富 kline（133.USDCNH）
  */
 
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -183,11 +183,22 @@ async function emKline(secid, lmt = 20, fqt = 1) {
   const url =
     `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${secid}&klt=101&fqt=${fqt}&lmt=${lmt}` +
     `&end=20500101&fields1=f1,f2,f3&fields2=f51,f53`;
-  const j = await getJSON(url);
-  return (j?.data?.klines || []).map((line) => {
-    const [date, close] = line.split(',');
-    return { date, close: Number(close) };
-  });
+  let lastErr = null;
+  for (let i = 1; i <= 3; i += 1) {
+    try {
+      const j = await getJSON(url);
+      const rows = (j?.data?.klines || []).map((line) => {
+        const [date, close] = line.split(',');
+        return { date, close: Number(close) };
+      });
+      if (rows.length) return rows;
+      lastErr = new Error('日线返回为空');
+    } catch (e) {
+      lastErr = e;
+    }
+    if (i < 3) await sleep(1200 * i);
+  }
+  throw lastErr || new Error('日线获取失败');
 }
 
 function closeOnOrBefore(rows, isoDate) {
@@ -418,17 +429,18 @@ async function buildOne(cfg, quotes) {
         out.idxError = e.message;
       }
     }
+    // 分红用配置里的固定值（dividend 页不去抓，避免自动更新把预设值冲掉）
+    const ttm = cfg.ttmDiv == null ? null : cfg.ttmDiv;
+    out.ttmDiv = ttm;
+    // 股息率只依赖现价，先算出来；日线挂了也不至于连股息率都没有
+    out.dy = out.price && ttm > 0 ? round((ttm / out.price) * 100, 2) : null;
     try {
-      // 分红用配置里的固定值（dividend 页不去抓，避免自动更新把预设值冲掉）
-      const ttm = cfg.ttmDiv == null ? null : cfg.ttmDiv;
-      out.ttmDiv = ttm;
       if (ttm > 0) {
         const s = await dividendStat(cfg.secid, ttm);
         out.dyPct = s.dyPct;
         out.dyLow = s.dyLow;
         out.dyHigh = s.dyHigh;
       }
-      out.dy = out.price && ttm > 0 ? round((ttm / out.price) * 100, 2) : null;
     } catch (e) {
       out.divError = e.message;
     }
@@ -446,6 +458,38 @@ async function buildOne(cfg, quotes) {
   return out;
 }
 
+/** 读上一版 data.js，用于字段级兜底（某个接口挂了就沿用旧值） */
+function readPrevious() {
+  try {
+    const txt = readFileSync(OUT, 'utf8');
+    const j = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1));
+    const map = {};
+    for (const e of j.etfs || []) map[e.code] = e;
+    return { map, generatedAt: j.generatedAt };
+  } catch (e) {
+    return { map: {}, generatedAt: null };
+  }
+}
+
+const KEEP_FIELDS = ['price', 'changePct', 'quoteTime', 'nav', 'navDate', 'navChangePct',
+  'dy', 'dyPct', 'dyLow', 'dyHigh', 'premPct', 'premLow', 'premHigh'];
+
+function mergePrevious(one, prev) {
+  if (!prev) return [];
+  const used = [];
+  for (const f of KEEP_FIELDS) {
+    if (one[f] == null && prev[f] != null) {
+      one[f] = prev[f];
+      used.push(f);
+    }
+  }
+  if (used.length) {
+    one.stale = used;
+    one.staleFrom = prev.generatedAt || null;
+  }
+  return used;
+}
+
 async function main() {
   const secids = [...ETFS.map((e) => e.secid), ...ETFS.map((e) => e.indexSecid)];
   let quotes = {};
@@ -455,10 +499,15 @@ async function main() {
     console.warn('行情获取失败：', e.message);
   }
 
+  const prev = readPrevious();
   const etfs = [];
   for (const cfg of ETFS) {
     try {
       const one = await buildOne(cfg, quotes);
+      const kept = mergePrevious(one, prev.map[cfg.code]);
+      if (kept.length) {
+        console.warn(`  ↺ ${cfg.code} 沿用上一版字段：${kept.join(', ')}`);
+      }
       etfs.push(one);
       const extra = cfg.family === 'dividend'
         ? `股息率 ${one.dy ?? '--'}%  分位 ${one.dyPct ?? '--'}%`
