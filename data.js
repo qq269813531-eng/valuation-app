@@ -1,12 +1,12 @@
 /* 自动生成，勿手改；重新生成：node fetch-data.mjs */
 window.ETF_DATA = {
-  "generatedAt": "2026/12/18 08:59:32",
-  "generatedAtISO": "2026-12-18T00:59:32.845Z",
+  "generatedAt": "2026/12/21 09:32:28",
+  "generatedAtISO": "2026-12-21T01:32:28.118Z",
   "model": "dividend-and-premium-v2",
   "source": "东方财富行情 · 天天基金净值与分红 · 东方财富国债收益率",
   "treasury": {
-    "y10": 1.4908,
-    "date": "2026-12-17"
+    "y10": 1.5054,
+    "date": "2026-12-18"
   },
   "etfs": [
     {
@@ -20,28 +20,23 @@ window.ETF_DATA = {
       "secid": "1.515080",
       "indexSecid": "1.000922",
       "iopvMode": "index",
-      "price": 1.571,
-      "changePct": -0.7,
-      "quoteTime": "2026-12-17T16:14:35.000Z",
-      "nav": 1.5809,
-      "navDate": "2026-12-16",
-      "navChangePct": -0.55,
+      "price": 1.557,
+      "changePct": -0.13,
+      "quoteTime": "2026-12-21T01:31:17.000Z",
+      "nav": 1.5779,
+      "navDate": "2026-12-18",
+      "navChangePct": 0.56,
       "ttmDiv": 0.07,
       "divCount": 0,
-      "dy": 4.46,
-      "dyPct": 37.6,
+      "dy": 4.5,
+      "dyPct": 41.8,
       "dyLow": 4.1494,
       "dyHigh": 4.9645,
       "premPct": null,
       "premLow": null,
       "premHigh": null,
-      "navError": "fetch failed",
-      "stale": [
-        "nav",
-        "navDate",
-        "navChangePct"
-      ],
-      "staleFrom": null
+      "navIdxClose": 5565.11,
+      "navIdxDate": "2026-12-18"
     },
     {
       "code": "513530",
@@ -54,23 +49,22 @@ window.ETF_DATA = {
       "secid": "1.513530",
       "indexSecid": "2.930914",
       "iopvMode": "index",
-      "price": 1.457,
-      "changePct": 0.14,
-      "quoteTime": "2026-12-17T16:14:55.000Z",
-      "nav": 1.4532,
-      "navDate": "2026-12-17",
-      "navChangePct": 0.01,
+      "price": 1.469,
+      "changePct": 0.55,
+      "quoteTime": "2026-12-21T01:31:16.000Z",
+      "nav": 1.4643,
+      "navDate": "2026-12-18",
+      "navChangePct": 0.76,
       "ttmDiv": 0.12,
       "divCount": 0,
-      "dy": 8.24,
-      "dyPct": 85.9,
+      "dy": 8.17,
+      "dyPct": 81.6,
       "dyLow": 7.0053,
       "dyHigh": 8.4388,
       "premPct": null,
       "premLow": null,
       "premHigh": null,
-      "navIdxClose": 4819.98,
-      "navIdxDate": "2026-12-17"
+      "idxError": "fetch failed"
     },
     {
       "code": "563020",
@@ -83,23 +77,22 @@ window.ETF_DATA = {
       "secid": "1.563020",
       "indexSecid": "2.H30269",
       "iopvMode": "index",
-      "price": 1.197,
-      "changePct": -0.5,
-      "quoteTime": "2026-12-17T16:14:35.000Z",
-      "nav": 1.1976,
-      "navDate": "2026-12-17",
-      "navChangePct": -0.47,
+      "price": 1.2,
+      "changePct": -0.17,
+      "quoteTime": "2026-12-21T01:31:16.000Z",
+      "nav": 1.2025,
+      "navDate": "2026-12-18",
+      "navChangePct": 0.41,
       "ttmDiv": 0.048,
       "divCount": 0,
-      "dy": 4.01,
-      "dyPct": 23.8,
+      "dy": 4,
+      "dyPct": 21.8,
       "dyLow": 3.8492,
       "dyHigh": 4.524,
       "premPct": null,
       "premLow": null,
       "premHigh": null,
-      "navIdxClose": 11233.09,
-      "navIdxDate": "2026-12-17"
+      "idxError": "fetch failed"
     },
     {
       "code": "513100",
@@ -112,12 +105,12 @@ window.ETF_DATA = {
       "secid": "1.513100",
       "indexSecid": "100.NDX100",
       "iopvMode": "fair",
-      "price": 2.108,
-      "changePct": 1.2,
-      "quoteTime": "2026-12-17T16:14:45.000Z",
-      "nav": 1.7533,
-      "navDate": "2026-12-16",
-      "navChangePct": 2.01,
+      "price": 2.145,
+      "changePct": 0,
+      "quoteTime": "2026-12-21T09:31:14.000Z",
+      "nav": 1.8307,
+      "navDate": "2026-12-17",
+      "navChangePct": 4.41,
       "ttmDiv": null,
       "divCount": 0,
       "dy": null,
@@ -126,7 +119,14 @@ window.ETF_DATA = {
       "dyHigh": null,
       "premPct": 59.7,
       "premLow": 0.6711,
-      "premHigh": 25.1263
+      "premHigh": 25.1263,
+      "premError": "fetch failed",
+      "stale": [
+        "premPct",
+        "premLow",
+        "premHigh"
+      ],
+      "staleFrom": null
     },
     {
       "code": "513650",
@@ -139,12 +139,12 @@ window.ETF_DATA = {
       "secid": "1.513650",
       "indexSecid": "100.SPX",
       "iopvMode": "fair",
-      "price": 1.876,
-      "changePct": 0.21,
-      "quoteTime": "2026-12-17T16:14:50.000Z",
-      "nav": 1.6858,
-      "navDate": "2026-12-16",
-      "navChangePct": 1.17,
+      "price": 1.903,
+      "changePct": 1.12,
+      "quoteTime": "2026-12-21T01:31:16.000Z",
+      "nav": 1.7402,
+      "navDate": "2026-12-17",
+      "navChangePct": 3.23,
       "ttmDiv": null,
       "divCount": 0,
       "dy": null,
@@ -153,7 +153,14 @@ window.ETF_DATA = {
       "dyHigh": null,
       "premPct": 59.7,
       "premLow": -1.1727,
-      "premHigh": 14.0851
+      "premHigh": 14.0851,
+      "premError": "fetch failed",
+      "stale": [
+        "premPct",
+        "premLow",
+        "premHigh"
+      ],
+      "staleFrom": null
     }
   ]
 };
