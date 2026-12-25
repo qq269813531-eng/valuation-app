@@ -1,12 +1,12 @@
 /* 自动生成，勿手改；重新生成：node fetch-data.mjs */
 window.ETF_DATA = {
-  "generatedAt": "2026/12/24 09:03:13",
-  "generatedAtISO": "2026-12-24T01:03:13.401Z",
+  "generatedAt": "2026/12/25 13:50:05",
+  "generatedAtISO": "2026-12-25T05:50:05.586Z",
   "model": "dividend-and-premium-v2",
   "source": "东方财富行情 · 天天基金净值与分红 · 东方财富国债收益率",
   "treasury": {
-    "y10": 1.5211,
-    "date": "2026-12-23"
+    "y10": 1.5367,
+    "date": "2026-12-24"
   },
   "etfs": [
     {
@@ -20,16 +20,16 @@ window.ETF_DATA = {
       "secid": "1.515080",
       "indexSecid": "1.000922",
       "iopvMode": "index",
-      "price": 1.566,
-      "changePct": 0.51,
-      "quoteTime": "2026-12-23T16:14:53.000Z",
+      "price": 1.565,
+      "changePct": 0.38,
+      "quoteTime": "2026-12-25T05:49:41.000Z",
       "nav": 1.5476,
       "navDate": "2026-12-21",
       "navChangePct": -0.65,
       "ttmDiv": 0.07,
       "divCount": 0,
       "dy": 4.47,
-      "dyPct": 39.3,
+      "dyPct": 39.7,
       "dyLow": 4.1494,
       "dyHigh": 4.9645,
       "premPct": null,
@@ -55,8 +55,8 @@ window.ETF_DATA = {
       "indexSecid": "2.930914",
       "iopvMode": "index",
       "price": 1.505,
-      "changePct": 1.28,
-      "quoteTime": "2026-12-23T16:14:48.000Z",
+      "changePct": 0.33,
+      "quoteTime": "2026-12-25T05:49:43.000Z",
       "nav": 1.5051,
       "navDate": "2026-12-23",
       "navChangePct": 1.03,
@@ -69,7 +69,13 @@ window.ETF_DATA = {
       "premPct": null,
       "premLow": null,
       "premHigh": null,
-      "idxError": "fetch failed"
+      "navError": "fetch failed",
+      "stale": [
+        "nav",
+        "navDate",
+        "navChangePct"
+      ],
+      "staleFrom": null
     },
     {
       "code": "563020",
@@ -82,22 +88,28 @@ window.ETF_DATA = {
       "secid": "1.563020",
       "indexSecid": "2.H30269",
       "iopvMode": "index",
-      "price": 1.213,
-      "changePct": 1,
-      "quoteTime": "2026-12-23T16:14:57.000Z",
+      "price": 1.216,
+      "changePct": 0.66,
+      "quoteTime": "2026-12-25T05:49:45.000Z",
       "nav": 1.2129,
       "navDate": "2026-12-23",
       "navChangePct": 0.86,
       "ttmDiv": 0.048,
       "divCount": 0,
-      "dy": 3.96,
-      "dyPct": 16,
+      "dy": 3.95,
+      "dyPct": 14.5,
       "dyLow": 3.8492,
       "dyHigh": 4.524,
       "premPct": null,
       "premLow": null,
       "premHigh": null,
-      "idxError": "fetch failed"
+      "navError": "fetch failed",
+      "stale": [
+        "nav",
+        "navDate",
+        "navChangePct"
+      ],
+      "staleFrom": null
     },
     {
       "code": "513100",
@@ -110,28 +122,21 @@ window.ETF_DATA = {
       "secid": "1.513100",
       "indexSecid": "100.NDX100",
       "iopvMode": "fair",
-      "price": 2.21,
-      "changePct": 0,
-      "quoteTime": "2026-12-23T16:14:50.000Z",
-      "nav": 1.8381,
-      "navDate": "2026-12-22",
-      "navChangePct": -1.35,
+      "price": 2.237,
+      "changePct": -0.09,
+      "quoteTime": "2026-12-25T05:49:45.000Z",
+      "nav": 1.861,
+      "navDate": "2026-12-23",
+      "navChangePct": 1.25,
       "ttmDiv": null,
       "divCount": 0,
       "dy": null,
       "dyPct": null,
       "dyLow": null,
       "dyHigh": null,
-      "premPct": 75,
+      "premPct": 78.8,
       "premLow": 0.6711,
-      "premHigh": 25.1263,
-      "premError": "fetch failed",
-      "stale": [
-        "premPct",
-        "premLow",
-        "premHigh"
-      ],
-      "staleFrom": null
+      "premHigh": 25.1263
     },
     {
       "code": "513650",
@@ -144,28 +149,21 @@ window.ETF_DATA = {
       "secid": "1.513650",
       "indexSecid": "100.SPX",
       "iopvMode": "fair",
-      "price": 1.922,
-      "changePct": -0.41,
-      "quoteTime": "2026-12-23T16:14:45.000Z",
-      "nav": 1.7689,
-      "navDate": "2026-12-22",
-      "navChangePct": -0.46,
+      "price": 1.957,
+      "changePct": 0.51,
+      "quoteTime": "2026-12-25T05:49:43.000Z",
+      "nav": 1.784,
+      "navDate": "2026-12-23",
+      "navChangePct": 0.85,
       "ttmDiv": null,
       "divCount": 0,
       "dy": null,
       "dyPct": null,
       "dyLow": null,
       "dyHigh": null,
-      "premPct": 59.5,
+      "premPct": 68.8,
       "premLow": -1.1727,
-      "premHigh": 14.0851,
-      "premError": "fetch failed",
-      "stale": [
-        "premPct",
-        "premLow",
-        "premHigh"
-      ],
-      "staleFrom": null
+      "premHigh": 14.0851
     }
   ]
 };
